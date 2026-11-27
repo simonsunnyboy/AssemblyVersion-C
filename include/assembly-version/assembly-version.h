@@ -47,7 +47,7 @@ extern "C" {
  * @param[out] revision Pointer to an integer where the computed revision number will be stored
  * @note The revision number is computed as the number of seconds since UTC midnight divided by 2.
  */
-void AssemblyVersion_compute(int32_t *build, int32_t *revision);
+void AssemblyVersion_compute ( int32_t *build, int32_t *revision );
 
 #if defined(__cplusplus)
 }

@@ -40,8 +40,9 @@
  * @param[in] year The year to check
  * @return 1 if the year is a leap year, 0 otherwise
  */
-static int32_t is_leap(int32_t year) {
-    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+static int32_t is_leap ( int32_t year )
+{
+	return ( year % 4 == 0 && year % 100 != 0 ) || ( year % 400 == 0 );
 }
 
 /**
@@ -50,10 +51,13 @@ static int32_t is_leap(int32_t year) {
  * @param[in] month The month (0-based)
  * @return The number of days in the specified month
  */
-static int32_t getNrDaysInMonth(int32_t year, int32_t month) {
-    static const int32_t mdays[12] = {31,28,31,30,31,30,31,31,30,31,30,31};
-    if (month == 1 && is_leap(year)) return 29; // February in leap years
-    return mdays[month];
+static int32_t getNrDaysInMonth ( int32_t year, int32_t month )
+{
+	static const int32_t mdays[12] = {31,28,31,30,31,30,31,31,30,31,30,31};
+
+	if ( month == 1 && is_leap ( year ) ) return 29; // February in leap years
+
+	return mdays[month];
 }
 
 /**
@@ -61,52 +65,51 @@ static int32_t getNrDaysInMonth(int32_t year, int32_t month) {
  * @param[in] utc_tm Pointer to the UTC time structure
  * @return The number of days since 2000-01-01 UTC
  */
-static int32_t computeDaysSince2000(struct tm *utc_tm) {
-    int32_t year  = utc_tm->tm_year + 1900;
-    int32_t month = utc_tm->tm_mon;   // 0-based
-    int32_t day   = utc_tm->tm_mday;  // 1-based
+static int32_t computeDaysSince2000 ( struct tm *utc_tm )
+{
+	int32_t year  = utc_tm->tm_year + 1900;
+	int32_t month = utc_tm->tm_mon;   // 0-based
+	int32_t day   = utc_tm->tm_mday;  // 1-based
+	int32_t days = 0;
 
-    int32_t days = 0;
+	// Add full years
+	for ( int32_t y = 2000; y < year; ++y )
+	{
+		days += is_leap ( y ) ? 366 : 365;
+	}
 
-    // Add full years
-    for (int32_t y = 2000; y < year; ++y) {
-        days += is_leap(y) ? 366 : 365;
-    }
+	// Add full months of current year
+	for ( int32_t m = 0; m < month; ++m )
+	{
+		days += getNrDaysInMonth ( year, m );
+	}
 
-    // Add full months of current year
-    for (int32_t m = 0; m < month; ++m) {
-        days += getNrDaysInMonth(year, m);
-    }
-
-    // Add days in current month (minus 1 because 2000-01-01 is day 0)
-    days += (day - 1);
-
-    return days;
+	// Add days in current month (minus 1 because 2000-01-01 is day 0)
+	days += ( day - 1 );
+	return days;
 }
 
 /** @internal see assembler-version.h  */
-void AssemblyVersion_compute(int32_t *build, int32_t *revision) 
+void AssemblyVersion_compute ( int32_t *build, int32_t *revision )
 {
-    time_t now = time(NULL);
-
-    // Use UTC for build
-    struct tm utc_tm;
+	time_t now = time ( NULL );
+	// Use UTC for build
+	struct tm utc_tm;
 #if defined(_WIN32)
-    gmtime_s(&utc_tm, &now);
+	gmtime_s ( &utc_tm, &now );
 #else
-    gmtime_r(&now, &utc_tm);
+	gmtime_r ( &now, &utc_tm );
 #endif
-    *build = computeDaysSince2000(&utc_tm);
-
+	*build = computeDaysSince2000 ( &utc_tm );
 	// Revision: seconds since UTC midnight / 2
-	#if defined(_WIN32)
-		gmtime_s(&utc_tm, &now);
-	#else
-		gmtime_r(&now, &utc_tm);
-	#endif
+#if defined(_WIN32)
+	gmtime_s ( &utc_tm, &now );
+#else
+	gmtime_r ( &now, &utc_tm );
+#endif
 	int32_t seconds_since_midnight =
-		utc_tm.tm_hour * 3600 + utc_tm.tm_min * 60 + utc_tm.tm_sec;
-    *revision = seconds_since_midnight / 2;
+	    utc_tm.tm_hour * 3600 + utc_tm.tm_min * 60 + utc_tm.tm_sec;
+	*revision = seconds_since_midnight / 2;
 }
 
 /**
