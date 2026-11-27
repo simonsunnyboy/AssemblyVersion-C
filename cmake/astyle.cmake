@@ -21,6 +21,8 @@ function(add_astyle_format_target target_name)
         return()
     endif()
 
+    message(STATUS "astyle found: target '${target_name}' available")
+
     add_custom_target(${target_name}
         COMMAND "${ASTYLE_EXECUTABLE}" ${format_sources}
         WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
