@@ -34,6 +34,7 @@
 #define ASSEMBLY_VERSION_H
 
 #include <stdint.h>
+#include <time.h>
 
 #if defined(__cplusplus)
 extern "C" {
@@ -48,6 +49,15 @@ extern "C" {
  * @note The revision number is computed as the number of seconds since UTC midnight divided by 2.
  */
 void AssemblyVersion_compute ( int32_t *build, int32_t *revision );
+
+/**
+ * @brief Computes the assembly version based on the provided timestamp
+ * @param[in] timestamp The time to use for computation
+ * @param[out] build Pointer to an integer where the computed build number will be stored
+ * @param[out] revision Pointer to an integer where the computed revision number will be stored
+ * @note The revision number is computed as the number of seconds since UTC midnight divided by 2.
+ */
+void AssemblyVersion_computeTimestamp ( time_t timestamp, int32_t *build, int32_t *revision );
 
 #if defined(__cplusplus)
 }

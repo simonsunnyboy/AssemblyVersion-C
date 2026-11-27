@@ -36,6 +36,16 @@
 int main ( void )
 {
 	int32_t major = 1, minor = 0, build, revision;
+	AssemblyVersion_computeTimestamp ( ( time_t ) 946684802, &build, &revision );
+	if ( build != 0 || revision != 1 )
+	{
+		fprintf ( stderr,
+		          "Timestamp computation failed: expected build=0, revision=1; got build=%" PRId32
+		          ", revision=%" PRId32 "\n",
+		          build, revision );
+		return 1;
+	}
+
 	AssemblyVersion_compute ( &build, &revision );
 	printf ( "Assembly Version: %" PRId32 ".%" PRId32 ".%" PRId32 ".%" PRId32 "\n",
 	         major, minor, build, revision );

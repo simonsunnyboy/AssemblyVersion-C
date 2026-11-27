@@ -90,26 +90,25 @@ static int32_t computeDaysSince2000 ( struct tm *utc_tm )
 }
 
 /** @internal see assembler-version.h  */
-void AssemblyVersion_compute ( int32_t *build, int32_t *revision )
+void AssemblyVersion_computeTimestamp ( time_t timestamp, int32_t *build, int32_t *revision )
 {
-	time_t now = time ( NULL );
-	// Use UTC for build
 	struct tm utc_tm;
 #if defined(_WIN32)
-	gmtime_s ( &utc_tm, &now );
+	gmtime_s ( &utc_tm, &timestamp );
 #else
-	gmtime_r ( &now, &utc_tm );
+	gmtime_r ( &timestamp, &utc_tm );
 #endif
 	*build = computeDaysSince2000 ( &utc_tm );
 	// Revision: seconds since UTC midnight / 2
-#if defined(_WIN32)
-	gmtime_s ( &utc_tm, &now );
-#else
-	gmtime_r ( &now, &utc_tm );
-#endif
 	int32_t seconds_since_midnight =
 	    utc_tm.tm_hour * 3600 + utc_tm.tm_min * 60 + utc_tm.tm_sec;
 	*revision = seconds_since_midnight / 2;
+}
+
+/** @internal see assembler-version.h  */
+void AssemblyVersion_compute ( int32_t *build, int32_t *revision )
+{
+	AssemblyVersion_computeTimestamp ( time ( NULL ), build, revision );
 }
 
 /**
