@@ -21,4 +21,7 @@ if(ASSEMBLYVERSION_STANDALONE_PROJECT)
         "${PROJECT_SOURCE_DIR}/src"
         "${PROJECT_SOURCE_DIR}/test"
     )
+
+    include(cmake/doxygen.cmake)
+    add_doxygen_target(doxygen "${PROJECT_SOURCE_DIR}/Doxyfile")
 endif()
