@@ -37,6 +37,7 @@ int main ( void )
 {
 	int32_t major = 1, minor = 0, build, revision;
 	AssemblyVersion_computeTimestamp ( ( time_t ) 946684802, &build, &revision );
+
 	if ( build != 0 || revision != 1 )
 	{
 		fprintf ( stderr,
