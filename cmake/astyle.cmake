@@ -9,20 +9,22 @@ function(add_astyle_format_target target_name)
     foreach(source_directory IN LISTS ARGN)
         file(GLOB_RECURSE directory_sources
             "${source_directory}/*.c"
+            "${source_directory}/*.cpp"
             "${source_directory}/*.h"
+            "${source_directory}/*.hpp"
         )
         list(APPEND format_sources ${directory_sources})
     endforeach()
 
     if(NOT format_sources)
-        message(STATUS "No C sources found; ${target_name} target is unavailable")
+        message(STATUS "No C/C++ sources found; ${target_name} target is unavailable")
         return()
     endif()
 
     add_custom_target(${target_name}
         COMMAND "${ASTYLE_EXECUTABLE}" ${format_sources}
         WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
-        COMMENT "Formatting C sources with AStyle"
+        COMMENT "Formatting C/C++ sources with AStyle"
         VERBATIM
     )
 endfunction()
