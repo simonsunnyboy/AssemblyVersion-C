@@ -35,20 +35,33 @@
 #include <stdint.h>
 #include <time.h>
 
-// Leap year check
+/**
+ * @brief Checks if a year is a leap year
+ * @param[in] year The year to check
+ * @return 1 if the year is a leap year, 0 otherwise
+ */
 static int32_t is_leap(int32_t year) {
     return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
 
-// Days in month
-static int32_t month_days(int32_t year, int32_t month) {
+/**
+ * @brief Gets the number of days in a month
+ * @param[in] year The year
+ * @param[in] month The month (0-based)
+ * @return The number of days in the specified month
+ */
+static int32_t getNrDaysInMonth(int32_t year, int32_t month) {
     static const int32_t mdays[12] = {31,28,31,30,31,30,31,31,30,31,30,31};
     if (month == 1 && is_leap(year)) return 29; // February in leap years
     return mdays[month];
 }
 
-// Days since 2000-01-01 UTC
-static int32_t days_since_2000(struct tm *utc_tm) {
+/**
+ * @brief Calculates the number of days since 2000-01-01 UTC
+ * @param[in] utc_tm Pointer to the UTC time structure
+ * @return The number of days since 2000-01-01 UTC
+ */
+static int32_t computeDaysSince2000(struct tm *utc_tm) {
     int32_t year  = utc_tm->tm_year + 1900;
     int32_t month = utc_tm->tm_mon;   // 0-based
     int32_t day   = utc_tm->tm_mday;  // 1-based
@@ -62,7 +75,7 @@ static int32_t days_since_2000(struct tm *utc_tm) {
 
     // Add full months of current year
     for (int32_t m = 0; m < month; ++m) {
-        days += month_days(year, m);
+        days += getNrDaysInMonth(year, m);
     }
 
     // Add days in current month (minus 1 because 2000-01-01 is day 0)
@@ -71,7 +84,9 @@ static int32_t days_since_2000(struct tm *utc_tm) {
     return days;
 }
 
-void compute_assembly_version(int32_t major, int32_t minor, int32_t *build, int32_t *revision) {
+/** @internal see assembler-version.h  */
+void AssemblyVersion_compute(int32_t major, int32_t minor, int32_t *build, int32_t *revision) 
+{
     time_t now = time(NULL);
 
     // Use UTC for build
@@ -81,7 +96,7 @@ void compute_assembly_version(int32_t major, int32_t minor, int32_t *build, int3
 #else
     gmtime_r(&now, &utc_tm);
 #endif
-    *build = days_since_2000(&utc_tm);
+    *build = computeDaysSince2000(&utc_tm);
 
 	// Revision: seconds since UTC midnight / 2
 	#if defined(_WIN32)

@@ -39,7 +39,17 @@
 extern "C" {
 #endif
 
-void compute_assembly_version(int32_t major, int32_t minor, int32_t *build, int32_t *revision);
+/**
+ * @brief Computes the assembly version based on the provided major and minor version numbers
+ * @details The current date and time are used.
+ *          The build number is computed as the number of days since 2000-01-01 UTC.
+ * @param[in] major The major version number
+ * @param[in] minor The minor version number
+ * @param[out] build Pointer to an integer where the computed build number will be stored
+ * @param[out] revision Pointer to an integer where the computed revision number will be stored
+ * @note The revision number is computed as the number of seconds since UTC midnight divided by 2.
+ */
+void AssemblyVersion_compute(int32_t major, int32_t minor, int32_t *build, int32_t *revision);
 
 #if defined(__cplusplus)
 }
