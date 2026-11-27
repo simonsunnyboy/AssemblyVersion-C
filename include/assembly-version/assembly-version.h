@@ -1,6 +1,8 @@
 #ifndef ASSEMBLY_VERSION_H
 #define ASSEMBLY_VERSION_H
 
-void compute_assembly_version(int major, int minor, int *build, int *revision);
+#include <stdint.h>
+
+void compute_assembly_version(int32_t major, int32_t minor, int32_t *build, int32_t *revision);
 
 #endif

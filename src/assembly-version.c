@@ -1,34 +1,35 @@
 
 #include "assembly-version/assembly-version.h"
+#include <stdint.h>
 #include <time.h>
 
 // Leap year check
-static int is_leap(int year) {
+static int32_t is_leap(int32_t year) {
     return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
 
 // Days in month
-static int month_days(int year, int month) {
-    static const int mdays[12] = {31,28,31,30,31,30,31,31,30,31,30,31};
+static int32_t month_days(int32_t year, int32_t month) {
+    static const int32_t mdays[12] = {31,28,31,30,31,30,31,31,30,31,30,31};
     if (month == 1 && is_leap(year)) return 29; // February in leap years
     return mdays[month];
 }
 
 // Days since 2000-01-01 UTC
-static int days_since_2000(struct tm *utc_tm) {
-    int year  = utc_tm->tm_year + 1900;
-    int month = utc_tm->tm_mon;   // 0-based
-    int day   = utc_tm->tm_mday;  // 1-based
+static int32_t days_since_2000(struct tm *utc_tm) {
+    int32_t year  = utc_tm->tm_year + 1900;
+    int32_t month = utc_tm->tm_mon;   // 0-based
+    int32_t day   = utc_tm->tm_mday;  // 1-based
 
-    int days = 0;
+    int32_t days = 0;
 
     // Add full years
-    for (int y = 2000; y < year; ++y) {
+    for (int32_t y = 2000; y < year; ++y) {
         days += is_leap(y) ? 366 : 365;
     }
 
     // Add full months of current year
-    for (int m = 0; m < month; ++m) {
+    for (int32_t m = 0; m < month; ++m) {
         days += month_days(year, m);
     }
 
@@ -38,7 +39,7 @@ static int days_since_2000(struct tm *utc_tm) {
     return days;
 }
 
-void compute_assembly_version(int major, int minor, int *build, int *revision) {
+void compute_assembly_version(int32_t major, int32_t minor, int32_t *build, int32_t *revision) {
     time_t now = time(NULL);
 
     // Use UTC for build
@@ -56,7 +57,7 @@ void compute_assembly_version(int major, int minor, int *build, int *revision) {
 	#else
 		gmtime_r(&now, &utc_tm);
 	#endif
-	int seconds_since_midnight =
+	int32_t seconds_since_midnight =
 		utc_tm.tm_hour * 3600 + utc_tm.tm_min * 60 + utc_tm.tm_sec;
     *revision = seconds_since_midnight / 2;
 }
