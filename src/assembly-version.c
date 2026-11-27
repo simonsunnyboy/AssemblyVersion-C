@@ -85,7 +85,7 @@ static int32_t computeDaysSince2000(struct tm *utc_tm) {
 }
 
 /** @internal see assembler-version.h  */
-void AssemblyVersion_compute(int32_t major, int32_t minor, int32_t *build, int32_t *revision) 
+void AssemblyVersion_compute(int32_t *build, int32_t *revision) 
 {
     time_t now = time(NULL);
 
