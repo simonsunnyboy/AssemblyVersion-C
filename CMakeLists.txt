@@ -23,5 +23,8 @@ if(ASSEMBLYVERSION_STANDALONE_PROJECT)
     )
 
     include(cmake/doxygen.cmake)
-    add_doxygen_target(doxygen "${PROJECT_SOURCE_DIR}/Doxyfile")
+    add_doxygen_target(doxygen
+        "${PROJECT_SOURCE_DIR}/Doxyfile"
+        "${PROJECT_SOURCE_DIR}/doc/Doxygen-errors.txt"
+    )
 endif()

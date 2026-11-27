@@ -1,0 +1,7 @@
+if(EXISTS "${DOXYGEN_ERRORS_FILE}")
+    file(SIZE "${DOXYGEN_ERRORS_FILE}" DOXYGEN_ERRORS_SIZE)
+    if(DOXYGEN_ERRORS_SIZE GREATER 0)
+        file(READ "${DOXYGEN_ERRORS_FILE}" DOXYGEN_ERRORS)
+        message(STATUS "Doxygen errors:\n${DOXYGEN_ERRORS}")
+    endif()
+endif()

@@ -1,4 +1,6 @@
-function(add_doxygen_target target_name doxyfile)
+set(_DOXYGEN_CMAKE_MODULE_DIR "${CMAKE_CURRENT_LIST_DIR}")
+
+function(add_doxygen_target target_name doxyfile errors_file)
     find_program(DOXYGEN_EXECUTABLE NAMES doxygen)
     if(NOT DOXYGEN_EXECUTABLE)
         message(STATUS "Doxygen not found; ${target_name} target is unavailable")
@@ -13,6 +15,9 @@ function(add_doxygen_target target_name doxyfile)
 
     add_custom_target(${target_name}
         COMMAND "${DOXYGEN_EXECUTABLE}" "${doxyfile}"
+        COMMAND "${CMAKE_COMMAND}"
+            "-DDOXYGEN_ERRORS_FILE=${errors_file}"
+            -P "${_DOXYGEN_CMAKE_MODULE_DIR}/print_doxygen_errors.cmake"
         WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
         COMMENT "Generating documentation with Doxygen"
         VERBATIM
