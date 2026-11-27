@@ -1,5 +1,8 @@
 set(_DOXYGEN_CMAKE_MODULE_DIR "${CMAKE_CURRENT_LIST_DIR}")
 
+# Creates a target that runs Doxygen with the supplied configuration.
+# Prints the errors log after generation when it is nonempty.
+# Arguments: target name, Doxyfile path, errors-log path.
 function(add_doxygen_target target_name doxyfile errors_file)
     find_program(DOXYGEN_EXECUTABLE NAMES doxygen)
     if(NOT DOXYGEN_EXECUTABLE)

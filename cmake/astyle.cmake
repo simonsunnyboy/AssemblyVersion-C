@@ -1,3 +1,6 @@
+# Creates a target that formats C/C++ source files with AStyle.
+# Recursively collects matching files from the supplied source directories.
+# Arguments: target name, followed by one or more source directory paths.
 function(add_astyle_format_target target_name)
     find_program(ASTYLE_EXECUTABLE NAMES astyle)
     if(NOT ASTYLE_EXECUTABLE)
