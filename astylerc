@@ -1,0 +1,29 @@
+#
+# astylerc for Matthias Arndt <marndt@asmsoftware.de>
+# 
+# history:
+# 2011-05-26 initial version
+#
+
+# main style:
+style=bsd
+
+# indentation with TABS (4 spaces per TAB):
+indent=tab
+
+# contents of switch case statements are indented, including the break:
+indent-cases
+
+# preprocessor statements that are split are indented:
+indent-preprocessor
+
+# loops and if statements are seperated by empty lines:
+# (associated block comments are kept)
+break-blocks
+
+# parenthesis are padded with spaces:
+pad-paren
+
+# unnecessary empty lines are deleted:
+delete-empty-lines
+
